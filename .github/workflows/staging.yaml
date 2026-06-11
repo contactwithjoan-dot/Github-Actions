@@ -1,20 +1,26 @@
-name: 
+name: staging workflow
 on
   push:
-    branches: [ staging ]
-  pull_request:
-    branches: [ staging ]
+    branches: [ "staging" ]
+  
 jobs:
   build:
     runs-on: ubuntu-latest
+    
     steps:
-      - uses: actions/checkout@v2
-      - name: Set up Python
-        uses: actions/setup-python@v2
-        with:
-          python-version: 3.8
-      - name: Install dependencies
-        run: |echo Hello, Joan! you are doing great! Keep up the good work!
+      - name: cecking out the code
+        uses: actions/checkout@v4
+        
+      - name: Run a one-line script
+        run: echo Hello Joan! You built a github workflow for staging.
 
-        python -m pip install --upgrade pip
-          pip install -r requirements.txt
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: cecking out the code
+        uses: actions/checkout@v4
+        
+      - name: Run a one-line script
+        run: echo Hello Joan! You built a github workflow for staging and this is a test. this change was made in feature branch.
