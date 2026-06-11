@@ -1,0 +1,20 @@
+name: 
+on
+  push:
+    branches: [ staging ]
+  pull_request:
+    branches: [ staging ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: 3.8
+      - name: Install dependencies
+        run: |echo Hello, Joan! you are doing great! Keep up the good work!
+
+        python -m pip install --upgrade pip
+          pip install -r requirements.txt
